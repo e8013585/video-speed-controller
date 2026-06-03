@@ -1,0 +1,217 @@
+{
+  "extensionName": {
+    "message": "Video-Geschwindigkeitsregler",
+    "description": "The name of the extension."
+  },
+  "extensionShortName": {
+    "message": "SpeedCtrl",
+    "description": "Short name for the extension."
+  },
+  "extensionDescription": {
+    "message": "Steuern Sie die Abspielgeschwindigkeit jedes HTML5-Videos auf jeder Webseite. Unterstützt YouTube, Vimeo, Twitch und mehr.",
+    "description": "Description shown in the Chrome Web Store and extension management page."
+  },
+
+  "popupTitle": {
+    "message": "Video-Geschwindigkeitsregler",
+    "description": "Title displayed in the popup header."
+  },
+
+  "statusNoVideos": {
+    "message": "Keine Videos auf dieser Seite gefunden",
+    "description": "Status message when no video elements are detected."
+  },
+  "statusOneVideo": {
+    "message": "1 Video auf dieser Seite erkannt",
+    "description": "Status message when exactly one video element is detected."
+  },
+  "statusMultipleVideos": {
+    "message": "$COUNT$ Videos auf dieser Seite erkannt",
+    "description": "Status message when multiple video elements are detected.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+
+  "currentSpeedLabel": {
+    "message": "Aktuelle Geschwindigkeit",
+    "description": "Label above the current speed indicator in the popup."
+  },
+  "currentSpeedAriaLabel": {
+    "message": "Aktuelle Abspielgeschwindigkeit",
+    "description": "Aria label for the current speed display element."
+  },
+
+  "presetSpeedsLabel": {
+    "message": "Voreingestellte Geschwindigkeiten",
+    "description": "Label for the row of preset speed buttons."
+  },
+  "presetButtonAriaLabel": {
+    "message": "Geschwindigkeit auf $SPEED$fach einstellen",
+    "description": "Aria label for each preset speed button.",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5"
+      }
+    }
+  },
+
+  "customSpeedLabel": {
+    "message": "Benutzerdefinierte Geschwindigkeit",
+    "description": "Label for the custom speed input row."
+  },
+  "customSpeedPlaceholder": {
+    "message": "0,1 \u2013 16",
+    "description": "Placeholder text for the custom speed input field."
+  },
+  "customSpeedApplyButton": {
+    "message": "Übernehmen",
+    "description": "Text on the Apply button for custom speed input."
+  },
+  "customSpeedApplyAriaLabel": {
+    "message": "Benutzerdefinierte Geschwindigkeit übernehmen",
+    "description": "Aria label for the Apply button."
+  },
+  "customSpeedInputAriaLabel": {
+    "message": "Benutzerdefinierte Geschwindigkeit zwischen 0,1 und 16 eingeben",
+    "description": "Aria label for the custom speed number input."
+  },
+  "customSpeedErrorRange": {
+    "message": "Die Geschwindigkeit muss zwischen 0,1 und 16 liegen.",
+    "description": "Error message shown when the custom speed value is out of range."
+  },
+  "customSpeedErrorInvalid": {
+    "message": "Bitte geben Sie eine gültige Zahl ein.",
+    "description": "Error message shown when the custom speed input is not a valid number."
+  },
+
+  "resetButton": {
+    "message": "Zurücksetzen auf 1\u00d7",
+    "description": "Text on the Reset button in the popup footer."
+  },
+  "resetButtonAriaLabel": {
+    "message": "Abspielgeschwindigkeit auf 1fach zurücksetzen",
+    "description": "Aria label for the Reset button."
+  },
+
+  "settingsToggleButton": {
+    "message": "Einstellungen \u2699",
+    "description": "Text on the button that toggles the settings panel."
+  },
+  "settingsToggleAriaLabel": {
+    "message": "Einstellungsfenster umschalten",
+    "description": "Aria label for the settings toggle button."
+  },
+  "settingsToggleAriaExpanded": {
+    "message": "Einstellungsfenster geöffnet",
+    "description": "Aria label text when the settings panel is open."
+  },
+  "settingsToggleAriaCollapsed": {
+    "message": "Einstellungsfenster geschlossen",
+    "description": "Aria label text when the settings panel is closed."
+  },
+
+  "stepSizeLabel": {
+    "message": "Schrittgröße",
+    "description": "Label for the step size dropdown in settings."
+  },
+  "stepSizeAriaLabel": {
+    "message": "Wählen Sie die Schrittgröße für Erhöhung und Verringerung",
+    "description": "Aria label for the step size dropdown."
+  },
+  "stepOption01": {
+    "message": "0,1\u00d7",
+    "description": "Step size option: 0.1 times."
+  },
+  "stepOption025": {
+    "message": "0,25\u00d7",
+    "description": "Step size option: 0.25 times."
+  },
+  "stepOption05": {
+    "message": "0,5\u00d7",
+    "description": "Step size option: 0.5 times."
+  },
+
+  "rememberSpeedLabel": {
+    "message": "Geschwindigkeit pro Domain merken",
+    "description": "Label for the remember-speed-per-domain toggle."
+  },
+  "rememberSpeedAriaLabel": {
+    "message": "Merkfunktion für Geschwindigkeit pro Domain umschalten",
+    "description": "Aria label for the remember speed toggle switch."
+  },
+
+  "shortcutsLabel": {
+    "message": "Tastaturkürzel",
+    "description": "Label for the keyboard shortcuts section in settings."
+  },
+  "shortcutIncreaseSpeed": {
+    "message": "Geschwindigkeit erhöhen",
+    "description": "Action name for the increase speed shortcut."
+  },
+  "shortcutDecreaseSpeed": {
+    "message": "Geschwindigkeit verringern",
+    "description": "Action name for the decrease speed shortcut."
+  },
+  "shortcutResetSpeed": {
+    "message": "Zurücksetzen auf 1\u00d7",
+    "description": "Action name for the reset speed shortcut."
+  },
+  "shortcutSlowMotion": {
+    "message": "Zeitlupe (0,25\u00d7)",
+    "description": "Action name for the slow motion shortcut."
+  },
+  "shortcutFastForward": {
+    "message": "Vorspulen (2\u00d7)",
+    "description": "Action name for the fast forward shortcut."
+  },
+
+  "hudDecreaseAriaLabel": {
+    "message": "Geschwindigkeit verringern",
+    "description": "Aria label for the HUD decrease button."
+  },
+  "hudIncreaseAriaLabel": {
+    "message": "Geschwindigkeit erhöhen",
+    "description": "Aria label for the HUD increase button."
+  },
+  "hudSpeedAriaLabel": {
+    "message": "Aktuelle Geschwindigkeit: $SPEED$fach",
+    "description": "Aria label for the speed display in the HUD.",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.50"
+      }
+    }
+  },
+  "timesSymbol": {
+    "message": "\u00d7",
+    "description": "The multiplication/times symbol appended to speed values."
+  },
+  "hudDecreaseLabel": {
+    "message": "\u2212",
+    "description": "Label for the HUD decrease speed button (minus sign)."
+  },
+  "hudIncreaseLabel": {
+    "message": "+",
+    "description": "Label for the HUD increase speed button (plus sign)."
+  },
+
+  "footerCredit": {
+    "message": "Video-Geschwindigkeitsregler",
+    "description": "Footer credit text."
+  },
+
+  "errorNoActiveTab": {
+    "message": "Verbindung zum aktiven Tab fehlgeschlagen.",
+    "description": "Error shown when the popup cannot communicate with the active tab's content script."
+  },
+  "errorContentScriptNotReady": {
+    "message": "Inhaltsskript nicht bereit. Versuchen Sie, die Seite zu aktualisieren.",
+    "description": "Error shown when the content script has not yet loaded on the page."
+  }
+}

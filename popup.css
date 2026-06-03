@@ -1,0 +1,510 @@
+/* ============================================================
+   Video Speed Controller \u2013 Popup Styles
+   Width: 340px. No external fonts or libraries.
+   ============================================================ */
+
+/* \u2500\u2500 Reset & base \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:           #1a1a2e;
+  --color-surface:      #16213e;
+  --color-surface-2:    #0f3460;
+  --color-accent:       #e94560;
+  --color-accent-hover: #ff6b6b;
+  --color-text:         #eaeaea;
+  --color-text-muted:   #8892a4;
+  --color-border:       #2a3550;
+  --color-success:      #4caf50;
+  --color-disabled-bg:  #2a2a3e;
+  --color-disabled-text:#555577;
+  --color-preset-bg:    #1e2a45;
+  --color-preset-hover: #253355;
+  --color-preset-active:#e94560;
+  --color-preset-active-text: #fff;
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                Helvetica, Arial, sans-serif;
+  --transition: 0.18s ease;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  width: 340px;
+  min-height: 200px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* \u2500\u2500 Header \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-surface);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-icon {
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+/* \u2500\u2500 Status row \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.status-dot.has-videos {
+  background: var(--color-success);
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+}
+
+/* \u2500\u2500 Section labels \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+/* \u2500\u2500 Current speed display \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.current-speed-section {
+  padding: 14px 16px 10px;
+}
+
+.current-speed-display {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -0.02em;
+  text-align: center;
+  padding: 8px 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: color var(--transition);
+}
+
+.current-speed-display.no-video {
+  color: var(--color-disabled-text);
+  font-size: 24px;
+}
+
+/* \u2500\u2500 Preset buttons \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.preset-section {
+  padding: 10px 16px;
+}
+
+.preset-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  flex: 0 0 auto;
+  background: var(--color-preset-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+              color var(--transition), transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.preset-btn:hover:not(:disabled) {
+  background: var(--color-preset-hover);
+  border-color: var(--color-accent);
+}
+
+.preset-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.preset-btn.active {
+  background: var(--color-preset-active);
+  color: var(--color-preset-active-text);
+  border-color: var(--color-preset-active);
+}
+
+.preset-btn:disabled,
+.preset-btn[disabled] {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* \u2500\u2500 Custom speed section \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.custom-speed-section {
+  padding: 10px 16px;
+}
+
+.custom-speed-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.custom-speed-input {
+  flex: 1;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--transition);
+  /* Remove default number input spinner arrows */
+  -moz-appearance: textfield;
+}
+
+.custom-speed-input::-webkit-outer-spin-button,
+.custom-speed-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.custom-speed-input:focus {
+  border-color: var(--color-accent);
+}
+
+.custom-speed-input:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.custom-speed-error {
+  font-size: 11px;
+  color: #ff6b6b;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+/* \u2500\u2500 Shared button styles \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), opacity var(--transition),
+              transform 0.1s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn:disabled,
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Apply button */
+.btn-apply {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 7px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.btn-apply:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+/* \u2500\u2500 Divider \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 4px 16px;
+}
+
+/* \u2500\u2500 Settings toggle button \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.settings-toggle-btn {
+  width: 100%;
+  background: transparent;
+  color: var(--color-text-muted);
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: var(--font);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.settings-toggle-btn:hover {
+  color: var(--color-text);
+  background: rgba(255,255,255,0.04);
+}
+
+/* RTL: right-align toggle text */
+body[dir="rtl"] .settings-toggle-btn {
+  text-align: right;
+}
+
+/* \u2500\u2500 Settings panel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.settings-panel {
+  padding: 0 16px 8px;
+  border-top: 1px solid var(--color-border);
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Setting rows */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 12px;
+}
+
+.setting-row:last-of-type {
+  border-bottom: none;
+}
+
+.setting-row-toggle {
+  flex-wrap: nowrap;
+}
+
+.setting-label {
+  font-size: 13px;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.setting-select {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: var(--font);
+  cursor: pointer;
+  outline: none;
+  min-width: 80px;
+  transition: border-color var(--transition);
+}
+
+.setting-select:focus {
+  border-color: var(--color-accent);
+}
+
+/* \u2500\u2500 Toggle switch \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--color-border);
+  border-radius: 22px;
+  transition: background var(--transition);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--transition);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--color-accent);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* \u2500\u2500 Shortcuts section \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.shortcuts-section {
+  padding: 10px 0 4px;
+}
+
+.shortcuts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.shortcut-action {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.shortcut-key {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  min-width: 28px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* \u2500\u2500 Footer \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.popup-footer {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: center;
+}
+
+.btn-reset {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  padding: 9px 28px;
+  font-size: 13px;
+  border: 1px solid var(--color-border);
+  width: 100%;
+  letter-spacing: 0.03em;
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: var(--color-preset-hover);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* \u2500\u2500 Focus rings (accessibility) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* \u2500\u2500 Scrollbar styling \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* \u2500\u2500 RTL overrides \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+body[dir="rtl"] .setting-row {
+  flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .shortcut-item {
+  flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .custom-speed-row {
+  flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .popup-header {
+  flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .status-row {
+  flex-direction: row-reverse;
+}

@@ -1,0 +1,129 @@
+/* ============================================================
+   Video Speed Controller \u2013 HUD Overlay Styles
+   Injected into all pages via content_scripts in manifest.json
+   All selectors are namespaced with .vsc- to avoid collisions.
+   ============================================================ */
+
+/* The outer wrapper is positioned absolutely over the video.
+   pointer-events: none on the container so clicks pass through
+   to the video underneath, except on the HUD badge itself.    */
+.vsc-hud-wrapper {
+  position: absolute;
+  z-index: 2147483647; /* Maximum possible z-index */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Transitions for opacity (show/hide) */
+  transition: opacity 0.25s ease;
+}
+
+.vsc-hud-wrapper.vsc-hud-hidden {
+  opacity: 0;
+}
+
+.vsc-hud-wrapper.vsc-hud-visible {
+  opacity: 1;
+}
+
+/* The badge itself re-enables pointer-events so clicks register */
+.vsc-hud-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+               Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Prevent the badge from shrinking */
+  white-space: nowrap;
+  /* Allow dragging by the badge */
+  touch-action: none;
+}
+
+/* Speed control buttons inside the HUD */
+.vsc-hud-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+}
+
+.vsc-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.vsc-hud-btn:active {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0.92);
+}
+
+.vsc-hud-btn:focus-visible {
+  outline: 2px solid #4fc3f7;
+  outline-offset: 1px;
+}
+
+/* Speed readout text between the two buttons */
+.vsc-hud-speed {
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-width: 46px;
+  text-align: center;
+  cursor: grab;
+}
+
+.vsc-hud-speed:active {
+  cursor: grabbing;
+}
+
+/* Dividers between badge sections */
+.vsc-hud-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+/* RTL layout: flip button order using flex-direction */
+.vsc-hud-badge.vsc-rtl {
+  flex-direction: row-reverse;
+}
+
+/* Drag handle indicator (subtle) */
+.vsc-hud-badge[data-dragging="true"] {
+  cursor: grabbing;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+/* Speed-change flash animation */
+@keyframes vsc-flash {
+  0%   { background: rgba(79, 195, 247, 0.55); }
+  100% { background: rgba(0, 0, 0, 0.72); }
+}
+
+.vsc-hud-badge.vsc-flash {
+  animation: vsc-flash 0.35s ease-out forwards;
+}

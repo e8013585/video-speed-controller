@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    All visible text is set by popup.js via chrome.i18n.getMessage().
+    No hardcoded user-visible strings appear in this file.
+  -->
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- \u2500\u2500 Header \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <header class="popup-header" id="popup-header">
+    <span class="header-icon" aria-hidden="true">
+      <!-- Inline SVG speed/video icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+           width="22" height="22" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        <line x1="19" y1="5" x2="19" y2="19"></line>
+      </svg>
+    </span>
+    <h1 class="header-title" id="header-title"></h1>
+  </header>
+
+  <!-- \u2500\u2500 Status row \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <div class="status-row" id="status-row" role="status" aria-live="polite">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="status-text" id="status-text"></span>
+  </div>
+
+  <!-- \u2500\u2500 Current speed display \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <div class="current-speed-section">
+    <div class="section-label" id="current-speed-label"></div>
+    <div class="current-speed-display"
+         id="current-speed-display"
+         role="img"
+         aria-label="">
+    </div>
+  </div>
+
+  <!-- \u2500\u2500 Preset speed buttons \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <div class="preset-section">
+    <div class="section-label" id="preset-label"></div>
+    <div class="preset-grid" id="preset-grid" role="group" aria-labelledby="preset-label">
+      <!-- Buttons injected by popup.js -->
+    </div>
+  </div>
+
+  <!-- \u2500\u2500 Custom speed input \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <div class="custom-speed-section">
+    <div class="section-label" id="custom-speed-label"></div>
+    <div class="custom-speed-row">
+      <input
+        type="number"
+        id="custom-speed-input"
+        class="custom-speed-input"
+        min="0.1"
+        max="16"
+        step="0.05"
+        aria-label=""
+      />
+      <button
+        type="button"
+        id="custom-speed-apply"
+        class="btn btn-apply"
+        aria-label=""
+      ></button>
+    </div>
+    <div class="custom-speed-error" id="custom-speed-error" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <!-- \u2500\u2500 Divider \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <hr class="divider" aria-hidden="true" />
+
+  <!-- \u2500\u2500 Settings toggle \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <button
+    type="button"
+    id="settings-toggle"
+    class="settings-toggle-btn"
+    aria-expanded="false"
+    aria-controls="settings-panel"
+    aria-label=""
+  ></button>
+
+  <!-- \u2500\u2500 Settings panel (collapsible) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <section
+    id="settings-panel"
+    class="settings-panel"
+    aria-hidden="true"
+    hidden
+  >
+
+    <!-- Step size -->
+    <div class="setting-row">
+      <label class="setting-label" for="step-size-select" id="step-label"></label>
+      <select id="step-size-select" class="setting-select" aria-label="">
+        <!-- Options set by popup.js -->
+      </select>
+    </div>
+
+    <!-- Remember speed per domain toggle -->
+    <div class="setting-row setting-row-toggle">
+      <span class="setting-label" id="remember-label"></span>
+      <label class="toggle-switch" id="remember-toggle-label" aria-label="">
+        <input type="checkbox" id="remember-speed-toggle" />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Keyboard shortcuts (read-only) -->
+    <div class="shortcuts-section">
+      <div class="section-label" id="shortcuts-label"></div>
+      <ul class="shortcuts-list" id="shortcuts-list" aria-label="">
+        <!-- Items injected by popup.js -->
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- \u2500\u2500 Footer \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 -->
+  <footer class="popup-footer">
+    <button
+      type="button"
+      id="reset-btn"
+      class="btn btn-reset"
+      aria-label=""
+    ></button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

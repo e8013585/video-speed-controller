@@ -1,0 +1,217 @@
+{
+  "extensionName": {
+    "message": "Video Speed Controller",
+    "description": "The name of the extension."
+  },
+  "extensionShortName": {
+    "message": "SpeedCtrl",
+    "description": "Short name for the extension."
+  },
+  "extensionDescription": {
+    "message": "Control the playback speed of any HTML5 video on any webpage. Supports YouTube, Vimeo, Twitch, and more.",
+    "description": "Description shown in the Chrome Web Store and extension management page."
+  },
+
+  "popupTitle": {
+    "message": "Video Speed Controller",
+    "description": "Title displayed in the popup header."
+  },
+
+  "statusNoVideos": {
+    "message": "No videos found on this page",
+    "description": "Status message when no video elements are detected."
+  },
+  "statusOneVideo": {
+    "message": "1 video detected on this page",
+    "description": "Status message when exactly one video element is detected."
+  },
+  "statusMultipleVideos": {
+    "message": "$COUNT$ videos detected on this page",
+    "description": "Status message when multiple video elements are detected.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+
+  "currentSpeedLabel": {
+    "message": "Current Speed",
+    "description": "Label above the current speed indicator in the popup."
+  },
+  "currentSpeedAriaLabel": {
+    "message": "Current playback speed",
+    "description": "Aria label for the current speed display element."
+  },
+
+  "presetSpeedsLabel": {
+    "message": "Preset Speeds",
+    "description": "Label for the row of preset speed buttons."
+  },
+  "presetButtonAriaLabel": {
+    "message": "Set speed to $SPEED$ times",
+    "description": "Aria label for each preset speed button.",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.5"
+      }
+    }
+  },
+
+  "customSpeedLabel": {
+    "message": "Custom Speed",
+    "description": "Label for the custom speed input row."
+  },
+  "customSpeedPlaceholder": {
+    "message": "0.1 \u2013 16",
+    "description": "Placeholder text for the custom speed input field."
+  },
+  "customSpeedApplyButton": {
+    "message": "Apply",
+    "description": "Text on the Apply button for custom speed input."
+  },
+  "customSpeedApplyAriaLabel": {
+    "message": "Apply custom speed",
+    "description": "Aria label for the Apply button."
+  },
+  "customSpeedInputAriaLabel": {
+    "message": "Enter custom speed between 0.1 and 16",
+    "description": "Aria label for the custom speed number input."
+  },
+  "customSpeedErrorRange": {
+    "message": "Speed must be between 0.1 and 16.",
+    "description": "Error message shown when the custom speed value is out of range."
+  },
+  "customSpeedErrorInvalid": {
+    "message": "Please enter a valid number.",
+    "description": "Error message shown when the custom speed input is not a valid number."
+  },
+
+  "resetButton": {
+    "message": "Reset to 1\u00d7",
+    "description": "Text on the Reset button in the popup footer."
+  },
+  "resetButtonAriaLabel": {
+    "message": "Reset playback speed to 1 times normal",
+    "description": "Aria label for the Reset button."
+  },
+
+  "settingsToggleButton": {
+    "message": "Settings \u2699",
+    "description": "Text on the button that toggles the settings panel."
+  },
+  "settingsToggleAriaLabel": {
+    "message": "Toggle settings panel",
+    "description": "Aria label for the settings toggle button."
+  },
+  "settingsToggleAriaExpanded": {
+    "message": "Settings panel expanded",
+    "description": "Aria label text when the settings panel is open."
+  },
+  "settingsToggleAriaCollapsed": {
+    "message": "Settings panel collapsed",
+    "description": "Aria label text when the settings panel is closed."
+  },
+
+  "stepSizeLabel": {
+    "message": "Speed Step Size",
+    "description": "Label for the step size dropdown in settings."
+  },
+  "stepSizeAriaLabel": {
+    "message": "Choose the increment and decrement step size",
+    "description": "Aria label for the step size dropdown."
+  },
+  "stepOption01": {
+    "message": "0.1\u00d7",
+    "description": "Step size option: 0.1 times."
+  },
+  "stepOption025": {
+    "message": "0.25\u00d7",
+    "description": "Step size option: 0.25 times."
+  },
+  "stepOption05": {
+    "message": "0.5\u00d7",
+    "description": "Step size option: 0.5 times."
+  },
+
+  "rememberSpeedLabel": {
+    "message": "Remember speed per domain",
+    "description": "Label for the remember-speed-per-domain toggle."
+  },
+  "rememberSpeedAriaLabel": {
+    "message": "Toggle remember playback speed per domain",
+    "description": "Aria label for the remember speed toggle switch."
+  },
+
+  "shortcutsLabel": {
+    "message": "Keyboard Shortcuts",
+    "description": "Label for the keyboard shortcuts section in settings."
+  },
+  "shortcutIncreaseSpeed": {
+    "message": "Increase speed",
+    "description": "Action name for the increase speed shortcut."
+  },
+  "shortcutDecreaseSpeed": {
+    "message": "Decrease speed",
+    "description": "Action name for the decrease speed shortcut."
+  },
+  "shortcutResetSpeed": {
+    "message": "Reset to 1\u00d7",
+    "description": "Action name for the reset speed shortcut."
+  },
+  "shortcutSlowMotion": {
+    "message": "Slow motion (0.25\u00d7)",
+    "description": "Action name for the slow motion shortcut."
+  },
+  "shortcutFastForward": {
+    "message": "Fast forward (2\u00d7)",
+    "description": "Action name for the fast forward shortcut."
+  },
+
+  "hudDecreaseAriaLabel": {
+    "message": "Decrease speed",
+    "description": "Aria label for the HUD decrease button."
+  },
+  "hudIncreaseAriaLabel": {
+    "message": "Increase speed",
+    "description": "Aria label for the HUD increase button."
+  },
+  "hudSpeedAriaLabel": {
+    "message": "Current speed: $SPEED$ times",
+    "description": "Aria label for the speed display in the HUD.",
+    "placeholders": {
+      "speed": {
+        "content": "$1",
+        "example": "1.50"
+      }
+    }
+  },
+  "timesSymbol": {
+    "message": "\u00d7",
+    "description": "The multiplication/times symbol appended to speed values."
+  },
+  "hudDecreaseLabel": {
+    "message": "\u2212",
+    "description": "Label for the HUD decrease speed button (minus sign)."
+  },
+  "hudIncreaseLabel": {
+    "message": "+",
+    "description": "Label for the HUD increase speed button (plus sign)."
+  },
+
+  "footerCredit": {
+    "message": "Video Speed Controller",
+    "description": "Footer credit text."
+  },
+
+  "errorNoActiveTab": {
+    "message": "Could not connect to the active tab.",
+    "description": "Error shown when the popup cannot communicate with the active tab's content script."
+  },
+  "errorContentScriptNotReady": {
+    "message": "Content script not ready. Try refreshing the page.",
+    "description": "Error shown when the content script has not yet loaded on the page."
+  }
+}
